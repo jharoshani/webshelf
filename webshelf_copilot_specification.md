@@ -9,7 +9,7 @@
 * **100% Free Stack:**
   * **Frontend:** Semantic HTML5, Modern CSS3 (Custom Properties, Grid, Flexbox, `@keyframes`), and Vanilla ES6+ JavaScript (no external frameworks or paid libraries).
   * **Fonts & Icons:** Google Fonts (`Plus Jakarta Sans` + `Inter`) and lightweight inline SVGs.
-  * **Hosting:** Deploy as a static site on Render after implementation; GitHub upload is deferred until implementation and local validation are complete.
+  * **Hosting:** The source is in the public GitHub repository; deploy it as a static site on Render when ready.
   * **Ratings Backend:** Ratings and the Cloudflare Worker are deferred entirely from the initial build. Revisit them after real projects are added and the Worker is configured manually.
   * **App Backend:** WebShelf only redirects users to external game and utility websites. It does not authenticate users or run application functionality.
 
@@ -96,8 +96,9 @@ Use a sleek, low-glare dark-slate minimalist theme with soft glassmorphism and s
 * **Card Anatomy (16:10 Visual Header + Minimal Info Footer):**
   1. Overlay a frosted-glass `Game` or `Tool` badge in the image's top-left corner.
   2. Use a screenshot of the real project UI from its live website, cropped to fill the visual banner.
-  3. Show only the project title and a compact `Open →` action. Keep descriptions and tags searchable in data, but do not display them on cards.
-  4. Make the entire card a single clickable/tappable anchor (`<a>`) that redirects to the external project in the same tab.
+  3. Show only the project title and a compact `Details →` action on the card.
+  4. Clicking a card opens an accessible details dialog with the project screenshot and description, a close (`×`) button at the top-right, and an `Open project` action at the bottom-right.
+  5. The `Open project` action opens the external destination in a new tab with safe `noopener noreferrer` link attributes.
 
 ### 4.3 Animations & Micro-Interactions
 * **Staggered Entrance:** Cards fade and slide upward (`opacity: 0; transform: translateY(14px)` → `opacity: 1; transform: translateY(0)`) on initial load and filter updates using a lightweight CSS `--stagger-index` custom property.
@@ -108,16 +109,16 @@ Use a sleek, low-glare dark-slate minimalist theme with soft glassmorphism and s
 
 ### 4.4 Cold-Start Server Wake-Up Optimization
 * Free-tier hosted multiplayer games may sleep when inactive.
-* Include an optional `wakeUrl` field in `apps.json`. On card `pointerenter` (hover/touchstart), fire a silent, non-blocking `fetch(app.wakeUrl, { mode: 'no-cors' })` so sleeping servers begin waking up milliseconds before the user completes their click.
+* Include an optional `wakeUrl` field in `apps.json`. On card `pointerenter` or keyboard focus, fire a silent, non-blocking `fetch(app.wakeUrl, { mode: 'no-cors' })` so sleeping servers begin waking before the user opens a project.
 
-### 4.5 Slim Creator Footer
-* Minimal footer at the bottom of the viewport: `Built by Roshani · WebShelf`.
-* Include a GitHub link when the repository URL is available. Do not add other social or personal links unless provided later.
+### 4.5 Social Footer
+* Replace the creator credit with social profile links.
+* Link to the supplied GitHub and LinkedIn profiles.
 
 ---
 
 ## 5. `apps.json` Schema
-Store all games and tools in `apps.json` so adding a new project requires zero HTML/JS edits. Each entry includes a local screenshot path in `image`. The current four screenshots are stored in `assets/`.
+Store all games and tools in `apps.json` so adding a new project requires zero HTML/JS edits. Each entry includes a concise `description` for its details dialog and a local screenshot path in `image`. The current four screenshots are stored in `assets/`.
 
 ---
 
@@ -134,7 +135,8 @@ The site remains a static directory that redirects visitors to external projects
 3. Keep the four confirmed project entries and their local screenshots in `apps.json`/`assets/`.
 4. Implement JavaScript as focused ES modules with:
    * Async loading and validation of `apps.json`.
-   * Real-time combined search (`title`, `tagline`, `tags`) + category pill filtering (`All`, `Games`, `Tools`) + `/` keyboard shortcut.
+   * Real-time combined search (`title`, `tagline`, `description`, `tags`) + category pill filtering (`All`, `Games`, `Tools`) + `/` keyboard shortcut.
+   * Clicking a card opens its details dialog; its Open project action launches in a new tab.
    * Pointer-hover `wakeUrl` pre-pinging.
    * When `apps.json` is empty, render a clean grid empty state rather than invented projects.
 5. Do not include ratings or a Worker in the initial build.

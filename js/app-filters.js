@@ -32,7 +32,16 @@ function setAppCount(element, count) {
   element.textContent = `${count} ${count === 1 ? "App" : "Apps"}`;
 }
 
-export function setupAppFilters({ apps, grid, countElement, searchInput, clearButton, statusElement, filterButtons }) {
+export function setupAppFilters({
+  apps,
+  grid,
+  countElement,
+  searchInput,
+  clearButton,
+  statusElement,
+  filterButtons,
+  onAppSelect,
+}) {
   let activeCategory = "all";
 
   function resetFilters() {
@@ -51,7 +60,7 @@ export function setupAppFilters({ apps, grid, countElement, searchInput, clearBu
     const query = searchInput.value.trim().toLocaleLowerCase();
     const visibleApps = apps.filter((app) => {
       const matchesCategory = activeCategory === "all" || app.category === activeCategory;
-      const searchableText = [app.title, app.tagline, ...app.tags].join(" ").toLocaleLowerCase();
+      const searchableText = [app.title, app.tagline, app.description, ...app.tags].join(" ").toLocaleLowerCase();
       return matchesCategory && searchableText.includes(query);
     });
 
@@ -83,7 +92,7 @@ export function setupAppFilters({ apps, grid, countElement, searchInput, clearBu
       return;
     }
 
-    renderApps(grid, visibleApps);
+    renderApps(grid, visibleApps, onAppSelect);
     statusElement.textContent = `Showing ${visibleApps.length} of ${apps.length} projects.`;
   }
 

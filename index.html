@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0b0d12">
     <meta
       name="description"
-      content="A curated home for games and useful tools, built by Roshani."
+      content="Explore a curated collection of browser games and practical web tools."
     >
     <title>WebShelf — Games &amp; Tools</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,9 +77,39 @@
       </main>
 
       <footer class="site-footer">
-        <span>Built by Roshani <span aria-hidden="true">·</span> WebShelf</span>
+        <nav class="site-footer__links" aria-label="Social links">
+          <a href="https://github.com/jharoshani" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/roshani-kumari-72927a269" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </nav>
       </footer>
     </div>
+
+    <dialog
+      class="app-dialog"
+      id="app-dialog"
+      aria-labelledby="app-dialog-title"
+      aria-describedby="app-dialog-description"
+    >
+      <div class="app-dialog__panel">
+        <div class="app-dialog__visual">
+          <img class="app-dialog__image" id="app-dialog-image" alt="">
+          <span class="app-dialog__category" id="app-dialog-category"></span>
+        </div>
+        <button class="app-dialog__close" id="app-dialog-close" type="button" aria-label="Close project details">×</button>
+        <div class="app-dialog__body">
+          <h2 class="app-dialog__title" id="app-dialog-title"></h2>
+          <p class="app-dialog__description" id="app-dialog-description"></p>
+          <div class="app-dialog__actions">
+            <a
+              class="app-dialog__open"
+              id="app-dialog-open"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <noscript>
       <p class="noscript-message">WebShelf needs JavaScript to load and filter its projects.</p>

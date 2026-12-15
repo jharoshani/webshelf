@@ -32,7 +32,7 @@ function validateApp(app, index, seenIds) {
     throw new Error(`${position} must be an object.`);
   }
 
-  const { id, title, category, tagline, tags, url, image, accent, icon } = app;
+  const { id, title, category, tagline, description, tags, url, image, accent, icon } = app;
   if (typeof id !== "string" || !APP_ID_PATTERN.test(id)) {
     throw new Error(`${position} needs a lowercase, hyphenated id.`);
   }
@@ -49,6 +49,9 @@ function validateApp(app, index, seenIds) {
   }
   if (typeof tagline !== "string" || !tagline.trim()) {
     throw new Error(`App "${id}" needs a short tagline.`);
+  }
+  if (typeof description !== "string" || !description.trim()) {
+    throw new Error(`App "${id}" needs a description.`);
   }
   if (typeof image !== "string" || !/^\.\/assets\/[\w.-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(image)) {
     throw new Error(`App "${id}" needs an image path inside assets/.`);
@@ -71,6 +74,7 @@ function validateApp(app, index, seenIds) {
     title: title.trim(),
     category,
     tagline: tagline.trim(),
+    description: description.trim(),
     tags: tags.map((tag) => tag.trim()).filter(Boolean),
     url,
     image,

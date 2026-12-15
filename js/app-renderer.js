@@ -1,17 +1,17 @@
 import { createIcon } from "./app-icons.js";
 import { prepareWakePing } from "./wake-app.js";
 
-export function renderApps(grid, apps) {
+export function renderApps(grid, apps, onAppSelect) {
   const fragment = document.createDocumentFragment();
 
   apps.forEach((app, index) => {
-    const card = document.createElement("a");
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "app-card";
-    card.href = app.url;
-    card.target = "_self";
-    card.setAttribute("aria-label", `Open ${app.title}`);
+    card.setAttribute("aria-label", `View details for ${app.title}`);
     card.style.setProperty("--app-accent", app.accent);
     card.style.setProperty("--stagger-index", String(index));
+    card.addEventListener("click", () => onAppSelect(app));
     card.addEventListener("animationend", () => card.classList.add("is-entered"), { once: true });
 
     const visual = document.createElement("div");
@@ -47,7 +47,7 @@ export function renderApps(grid, apps) {
     const footer = document.createElement("div");
     footer.className = "app-card__footer";
     const launchText = document.createElement("span");
-    launchText.textContent = "Open";
+    launchText.textContent = "Details";
     const arrow = document.createElement("span");
     arrow.className = "app-card__arrow";
     arrow.setAttribute("aria-hidden", "true");

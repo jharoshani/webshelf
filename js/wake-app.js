@@ -1,6 +1,6 @@
 const pingedApps = new Set();
 
-export function prepareWakePing(app, anchor) {
+export function prepareWakePing(app, triggerElement) {
   if (!app.wakeUrl) {
     return;
   }
@@ -16,6 +16,6 @@ export function prepareWakePing(app, anchor) {
     });
   };
 
-  anchor.addEventListener("pointerenter", wake, { once: true });
-  anchor.addEventListener("focus", wake, { once: true });
+  triggerElement.addEventListener("pointerenter", wake, { once: true });
+  triggerElement.addEventListener("focus", wake, { once: true });
 }

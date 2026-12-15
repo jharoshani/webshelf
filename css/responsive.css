@@ -60,6 +60,20 @@
     min-height: 68px;
     font-size: 0.72rem;
   }
+
+  .app-dialog {
+    width: calc(100vw - 2rem);
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+
+  .app-dialog__panel {
+    max-height: 92dvh;
+  }
+
+  .app-dialog__body {
+    padding: 1rem 1.1rem 1.2rem;
+  }
 }
 
 @media (max-width: 380px) {

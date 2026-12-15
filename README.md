@@ -1,6 +1,6 @@
 # WebShelf
 
-A lightweight, responsive home for games and tools. WebShelf is built with semantic HTML, CSS, and vanilla JavaScript modules; projects are listed in `apps.json` and open in the same tab.
+A lightweight, responsive home for games and tools. WebShelf is built with semantic HTML, CSS, and vanilla JavaScript modules; projects are listed in `apps.json`, with details shown before they open in a new tab.
 
 ## Run locally
 
@@ -24,6 +24,7 @@ Add an object to the JSON array in `apps.json`:
   "title": "My Game",
   "category": "game",
   "tagline": "A short description of the project.",
+  "description": "More detail shown when a visitor opens the project details dialog.",
   "tags": ["Solo", "Puzzle"],
   "url": "https://example.com/my-game",
   "image": "./assets/my-game.jpg",
@@ -33,14 +34,14 @@ Add an object to the JSON array in `apps.json`:
 }
 ```
 
-Use a unique lowercase, hyphenated `id`; `category` must be `game` or `tool`; save each preview image in `assets/` and use a `./assets/...` path. `url` and a non-empty `wakeUrl` must use HTTP or HTTPS. Supported fallback icon keys are `grid`, `gamepad`, `calculator`, `shirt`, `sparkles`, `puzzle`, `globe`, and `layers`. Keep the JSON valid, including commas between entries.
+Use a unique lowercase, hyphenated `id`; `category` must be `game` or `tool`; provide a concise `description`; save each preview image in `assets/` and use a `./assets/...` path. `url` and a non-empty `wakeUrl` must use HTTP or HTTPS. Supported fallback icon keys are `grid`, `gamepad`, `calculator`, `shirt`, `sparkles`, `puzzle`, `globe`, and `layers`. Keep the JSON valid, including commas between entries.
 
 ## Current scope
 
 - `apps.json` contains four real projects: Single Clash, Tic-Tac-Toe Duo, Room20 Group Chat, and House Ledger Calculator.
 - The game filter includes Single Clash and Tic-Tac-Toe Duo; the tools filter includes Room20 Group Chat and House Ledger Calculator.
 - Search, category filters, keyboard shortcut, responsive cards, and optional wake-up pings are implemented.
-- Cards use live-project screenshots, a small Game/Tool label, and only the project title and Open action.
+- Selecting a card opens a details dialog with its screenshot and description. The dialog's Open project action launches the destination in a new tab.
+- The footer links to the GitHub and LinkedIn profiles.
 - Ratings and the Cloudflare Worker are intentionally deferred.
 - The supplied logo is displayed from `assets/webshelf-logo.webp`.
-- Add a GitHub repository link when its URL is available.
