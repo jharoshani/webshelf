@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d12">
+    <meta
+      name="description"
+      content="A curated home for games and useful tools, built by Roshani."
+    >
+    <title>WebShelf — Games &amp; Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient--indigo" aria-hidden="true"></div>
+    <div class="ambient ambient--teal" aria-hidden="true"></div>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./" aria-label="WebShelf home">
+          <img class="wordmark__logo" src="./assets/webshelf-logo.webp" alt="WebShelf logo" width="390" height="358">
+        </a>
+        <span class="app-count" id="app-count" aria-live="polite">0 Apps</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> GAMES &amp; TOOLS</p>
+          <h1 id="page-title">Pick a <span>project.</span></h1>
+        </section>
+
+        <section class="shelf" aria-label="Browse games and tools">
+          <div class="shelf__controls">
+            <label class="search-box" for="app-search">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 4.2 4.2"></path>
+              </svg>
+              <input
+                id="app-search"
+                name="search"
+                type="search"
+                placeholder="Search games &amp; tools..."
+                autocomplete="off"
+                aria-label="Search games and tools"
+              >
+              <button
+                class="search-box__clear"
+                id="clear-search"
+                type="button"
+                aria-label="Clear search"
+                hidden
+              >×</button>
+            </label>
+
+            <div class="category-filters" role="group" aria-label="Filter by category">
+              <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">All</button>
+              <button class="filter-button" type="button" data-category="game" aria-pressed="false">Games</button>
+              <button class="filter-button" type="button" data-category="tool" aria-pressed="false">Tools</button>
+            </div>
+          </div>
+
+          <p class="results-status visually-hidden" id="results-status" aria-live="polite"></p>
+          <section class="app-grid" id="app-grid" aria-label="Available projects"></section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Built by Roshani <span aria-hidden="true">·</span> WebShelf</span>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript-message">WebShelf needs JavaScript to load and filter its projects.</p>
+    </noscript>
+  </body>
+</html>

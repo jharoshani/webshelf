@@ -1,0 +1,77 @@
+@media (hover: hover) {
+  .app-card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-surface-hover);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+  }
+
+  .app-card:hover .app-card__icon {
+    transform: scale(1.04);
+  }
+
+  .app-card:hover .app-card__image {
+    transform: scale(1.025);
+  }
+
+  .app-card:hover .app-card__arrow {
+    transform: translateX(3px);
+  }
+}
+
+.app-card:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 680px) {
+  .site-shell {
+    padding-inline: 1.1rem;
+  }
+
+  .site-header {
+    min-height: 72px;
+  }
+
+  .intro {
+    margin-top: 2.5rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .shelf__controls {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 1.4rem;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .category-filters {
+    align-self: flex-start;
+  }
+
+  .app-grid {
+    gap: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  .site-footer {
+    min-height: 68px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-shell {
+    padding-inline: 0.9rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+
+  .eyebrow {
+    font-size: 0.61rem;
+  }
+}

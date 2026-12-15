@@ -1,0 +1,90 @@
+.ambient {
+  position: fixed;
+  z-index: -1;
+  width: min(42vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: ambient-drift 22s ease-in-out infinite alternate;
+  transform: translate3d(0, 0, 0);
+}
+
+.ambient--indigo {
+  top: -18rem;
+  left: -12rem;
+  background: #4f46e5;
+}
+
+.ambient--teal {
+  right: -15rem;
+  bottom: 2rem;
+  background: #0f766e;
+  animation-delay: -8s;
+}
+
+.site-shell {
+  display: flex;
+  width: min(100%, calc(var(--content-width) + 3rem));
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  margin-inline: auto;
+  padding: 0 1.5rem;
+}
+
+.site-header {
+  display: flex;
+  min-height: 88px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.intro {
+  max-width: 720px;
+  margin: clamp(2.6rem, 6vw, 4rem) auto 2.2rem;
+  text-align: center;
+}
+
+.shelf {
+  width: 100%;
+  flex: 1;
+}
+
+.shelf__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 1.25rem;
+  padding-bottom: 4rem;
+}
+
+.site-footer {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-12px, -10px, 0) scale(0.96);
+  }
+
+  to {
+    transform: translate3d(35px, 24px, 0) scale(1.08);
+  }
+}

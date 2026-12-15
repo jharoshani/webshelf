@@ -1,0 +1,50 @@
+[
+  {
+    "id": "single-clash",
+    "title": "Single Clash",
+    "category": "game",
+    "tagline": "Challenge a friend to five rounds of online Rock, Paper, Scissors.",
+    "tags": ["2-Player", "Online Multiplayer", "Rock Paper Scissors"],
+    "url": "https://singleclash.onrender.com/",
+    "image": "./assets/single-clash.jpg",
+    "wakeUrl": "https://singleclash.onrender.com/",
+    "accent": "#8b5cf6",
+    "icon": "gamepad"
+  },
+  {
+    "id": "tic-tac-toe-duo",
+    "title": "Tic-Tac-Toe Duo",
+    "category": "game",
+    "tagline": "Play a friend online or take on an adaptive single-player bot.",
+    "tags": ["Solo", "2-Player", "Strategy"],
+    "url": "https://tic-tac-toe-duo.onrender.com/",
+    "image": "./assets/tic-tac-toe-duo.jpg",
+    "wakeUrl": "https://tic-tac-toe-duo.onrender.com/",
+    "accent": "#f59e0b",
+    "icon": "gamepad"
+  },
+  {
+    "id": "room20",
+    "title": "Room20 Group Chat",
+    "category": "tool",
+    "tagline": "Create a room and chat with friends in a lightweight group chat.",
+    "tags": ["Group Chat", "Real-Time", "Rooms"],
+    "url": "https://room20-group-chat.onrender.com/",
+    "image": "./assets/room20.jpg",
+    "wakeUrl": "https://room20-group-chat.onrender.com/",
+    "accent": "#14b8a6",
+    "icon": "globe"
+  },
+  {
+    "id": "house-ledger-calculator",
+    "title": "House Ledger Calculator",
+    "category": "tool",
+    "tagline": "A casino-themed calculator with a private session ledger and PDF export.",
+    "tags": ["Calculator", "Session Ledger", "PDF Export"],
+    "url": "https://jharoshani.github.io/ledger-calculator/",
+    "image": "./assets/house-ledger-calculator.jpg",
+    "wakeUrl": "",
+    "accent": "#6366f1",
+    "icon": "calculator"
+  }
+]

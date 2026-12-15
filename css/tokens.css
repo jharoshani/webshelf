@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  --bg-base: #0b0d12;
+  --bg-surface: rgba(22, 26, 35, 0.72);
+  --bg-surface-hover: rgba(30, 36, 48, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent-primary: #818cf8;
+  --accent-secondary: #2dd4bf;
+  --star-gold: #fbbf24;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --content-width: 1160px;
+}
