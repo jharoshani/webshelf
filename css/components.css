@@ -133,7 +133,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-muted);
-  font-family: inherit;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.72rem;
   font-weight: 600;
   transition: opacity 180ms ease;

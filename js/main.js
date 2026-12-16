@@ -1,6 +1,9 @@
 import { loadApps } from "./app-data.js";
 import { setupAppDetails } from "./app-details.js";
 import { setupAppFilters, showLoadError } from "./app-filters.js";
+import { initCoderBackground } from "./bg-coder.js";
+
+initCoderBackground(document.querySelector("#bg-coder"));
 
 const grid = document.querySelector("#app-grid");
 const countElement = document.querySelector("#app-count");
