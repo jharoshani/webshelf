@@ -1,6 +1,33 @@
 import { createIcon } from "./app-icons.js";
 import { prepareWakePing } from "./wake-app.js";
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+function attachCardTilt(card) {
+  if (prefersReducedMotion.matches || !supportsFinePointer.matches) {
+    return;
+  }
+
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const tiltY = ((x / rect.width) - 0.5) * 8;
+    const tiltX = (0.5 - (y / rect.height)) * 8;
+
+    card.style.setProperty("--mouse-x", `${x.toFixed(1)}px`);
+    card.style.setProperty("--mouse-y", `${y.toFixed(1)}px`);
+    card.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+    card.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+  });
+}
+
 export function renderApps(grid, apps, onAppSelect) {
   const fragment = document.createDocumentFragment();
 
@@ -13,6 +40,7 @@ export function renderApps(grid, apps, onAppSelect) {
     card.style.setProperty("--stagger-index", String(index));
     card.addEventListener("click", () => onAppSelect(app));
     card.addEventListener("animationend", () => card.classList.add("is-entered"), { once: true });
+    attachCardTilt(card);
 
     const visual = document.createElement("div");
     visual.className = "app-card__visual";
@@ -40,6 +68,9 @@ export function renderApps(grid, apps, onAppSelect) {
     const content = document.createElement("div");
     content.className = "app-card__content";
 
+    const head = document.createElement("div");
+    head.className = "app-card__head";
+
     const title = document.createElement("h2");
     title.className = "app-card__title";
     title.textContent = app.title;
@@ -54,7 +85,22 @@ export function renderApps(grid, apps, onAppSelect) {
     arrow.textContent = "→";
     footer.append(launchText, arrow);
 
-    content.append(title, footer);
+    head.append(title, footer);
+
+    const tagline = document.createElement("p");
+    tagline.className = "app-card__tagline";
+    tagline.textContent = app.tagline;
+
+    const tagsList = document.createElement("ul");
+    tagsList.className = "app-card__tags";
+    for (const tag of app.tags.slice(0, 3)) {
+      const item = document.createElement("li");
+      item.className = "app-card__tag";
+      item.textContent = tag;
+      tagsList.append(item);
+    }
+
+    content.append(head, tagline, tagsList);
     card.append(visual, content);
     prepareWakePing(app, card);
     fragment.append(card);

@@ -1,21 +1,31 @@
 @media (hover: hover) {
   .app-card:hover {
-    border-color: var(--border-hover);
+    border-color: color-mix(in srgb, var(--app-accent) 55%, rgba(255, 255, 255, 0.22));
     background: var(--bg-surface-hover);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-    transform: translateY(-4px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      0 0 32px color-mix(in srgb, var(--app-accent) 18%, transparent);
+    transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+
+  .app-card:hover::before {
+    opacity: 1;
+  }
+
+  .app-card:hover .app-card__visual::after {
+    transform: translateX(120%);
   }
 
   .app-card:hover .app-card__icon {
-    transform: scale(1.04);
+    transform: scale(1.06);
   }
 
   .app-card:hover .app-card__image {
-    transform: scale(1.025);
+    transform: scale(1.045);
   }
 
   .app-card:hover .app-card__arrow {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 }
 
@@ -45,6 +55,10 @@
 
   .search-box {
     width: 100%;
+  }
+
+  .search-box__kbd {
+    display: none;
   }
 
   .category-filters {

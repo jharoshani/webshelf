@@ -14,6 +14,7 @@ const onAppSelect = setupAppDetails({
   category: document.querySelector("#app-dialog-category"),
   title: document.querySelector("#app-dialog-title"),
   description: document.querySelector("#app-dialog-description"),
+  tagsList: document.querySelector("#app-dialog-tags"),
   openLink: document.querySelector("#app-dialog-open"),
   closeButton: document.querySelector("#app-dialog-close"),
 });
