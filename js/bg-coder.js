@@ -17,14 +17,18 @@ const CODE_TOKENS = [
   "/* */",
   "return",
   "await",
+  "✦",
+  "✧",
+  "⋆",
+  "♡",
 ];
 
 const SYNTAX_COLORS = [
-  [192, 132, 252], // violet
-  [34, 211, 238],  // cyan
-  [52, 211, 153],  // emerald
-  [251, 113, 133], // rose
-  [251, 191, 36],  // amber
+  [244, 114, 182], // blossom pink
+  [192, 132, 252], // orchid lavender
+  [253, 164, 175], // rose gold
+  [253, 230, 138], // champagne gold
+  [103, 232, 249], // soft aqua
 ];
 
 function randomBetween(min, max) {

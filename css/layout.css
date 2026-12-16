@@ -3,10 +3,10 @@
   z-index: -2;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(7, 8, 17, 0.15), rgba(7, 8, 17, 0.92));
+    linear-gradient(to right, rgba(244, 114, 182, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(192, 132, 252, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(249, 168, 212, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 7, 16, 0.14), rgba(9, 7, 16, 0.92));
   background-size: 112px 112px, 112px 112px, 28px 28px, 100% 100%;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
   pointer-events: none;
@@ -38,22 +38,22 @@
 .ambient--indigo {
   top: -16rem;
   left: -10rem;
-  background: radial-gradient(circle, #9333ea 0%, #4f46e5 70%);
+  background: radial-gradient(circle, #ec4899 0%, #9333ea 70%);
 }
 
 .ambient--teal {
   right: -12rem;
   bottom: -4rem;
-  background: radial-gradient(circle, #06b6d4 0%, #0f766e 70%);
+  background: radial-gradient(circle, #c084fc 0%, #6366f1 70%);
   animation-delay: -7s;
 }
 
 .ambient--rose {
-  top: 32%;
+  top: 30%;
   left: 50%;
-  width: min(36vw, 440px);
-  background: radial-gradient(circle, #f43f5e 0%, #a855f7 75%);
-  opacity: 0.11;
+  width: min(38vw, 460px);
+  background: radial-gradient(circle, #fb7185 0%, #f472b6 75%);
+  opacity: 0.14;
   animation-delay: -13s;
   animation-duration: 26s;
 }
@@ -118,7 +118,7 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid rgba(244, 114, 182, 0.14);
   color: var(--text-muted);
   font-size: 0.8rem;
 }
