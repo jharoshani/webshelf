@@ -1,4 +1,19 @@
-export function setupAppDetails({ dialog, image, category, title, description, tagsList, openLink, closeButton }) {
+import { getAppRating } from "./app-ratings.js";
+
+export function setupAppDetails({
+  dialog,
+  image,
+  category,
+  title,
+  description,
+  tagsList,
+  ratingBadge,
+  openButton,
+  closeButton,
+  onOpenProject,
+}) {
+  let currentApp = null;
+
   closeButton.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) {
@@ -12,7 +27,17 @@ export function setupAppDetails({ dialog, image, category, title, description, t
     }
   });
 
+  openButton.addEventListener("click", () => {
+    if (!currentApp) {
+      return;
+    }
+    const appToOpen = currentApp;
+    dialog.close();
+    onOpenProject?.(appToOpen);
+  });
+
   return (app) => {
+    currentApp = app;
     dialog.style.setProperty("--app-accent", app.accent);
     image.src = app.image;
     image.alt = `${app.title} screenshot`;
@@ -28,8 +53,15 @@ export function setupAppDetails({ dialog, image, category, title, description, t
     });
     tagsList.replaceChildren(...tagItems);
 
-    openLink.href = app.url;
-    openLink.setAttribute("aria-label", `Open ${app.title} in a new tab`);
+    const rating = getAppRating(app.id);
+    ratingBadge.textContent = `★ ${rating}/5`;
+    ratingBadge.classList.toggle("is-rated", rating > 0);
+    ratingBadge.setAttribute(
+      "aria-label",
+      rating > 0 ? `Your rating: ${rating} out of 5 stars` : "Not rated yet, 0 out of 5 stars",
+    );
+
+    openButton.setAttribute("aria-label", `Open ${app.title} rating and launch page`);
     dialog.showModal();
   };
 }

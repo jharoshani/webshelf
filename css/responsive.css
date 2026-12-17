@@ -88,6 +88,35 @@
   .app-dialog__body {
     padding: 1rem 1.1rem 1.2rem;
   }
+
+  .rating-overlay {
+    width: calc(100vw - 2rem);
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+
+  .rating-overlay__header {
+    padding: 0.9rem 1rem 0.25rem;
+  }
+
+  .rating-overlay__card {
+    padding: 0.85rem 1.1rem 1.35rem;
+  }
+
+  .rating-stars {
+    gap: 0.3rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .rating-star {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rating-star svg {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 @media (max-width: 380px) {

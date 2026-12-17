@@ -1,4 +1,5 @@
 import { createIcon } from "./app-icons.js";
+import { getAppRating } from "./app-ratings.js";
 import { prepareWakePing } from "./wake-app.js";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,6 +29,24 @@ function attachCardTilt(card) {
   });
 }
 
+function formatCardRating(ratingElement, rating) {
+  ratingElement.classList.toggle("is-rated", rating > 0);
+  ratingElement.textContent = `★ ${rating}/5`;
+  ratingElement.setAttribute("aria-label", rating > 0 ? `Rated ${rating} out of 5 stars` : "Not rated yet, 0 out of 5 stars");
+}
+
+export function syncCardRatings(grid) {
+  const cards = grid.querySelectorAll(".app-card[data-app-id]");
+  for (const card of cards) {
+    const ratingElement = card.querySelector(".app-card__rating");
+    if (!ratingElement) {
+      continue;
+    }
+    const rating = getAppRating(card.dataset.appId);
+    formatCardRating(ratingElement, rating);
+  }
+}
+
 export function renderApps(grid, apps, onAppSelect) {
   const fragment = document.createDocumentFragment();
 
@@ -35,6 +54,7 @@ export function renderApps(grid, apps, onAppSelect) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "app-card";
+    card.dataset.appId = app.id;
     card.setAttribute("aria-label", `View details for ${app.title}`);
     card.style.setProperty("--app-accent", app.accent);
     card.style.setProperty("--stagger-index", String(index));
@@ -63,7 +83,11 @@ export function renderApps(grid, apps, onAppSelect) {
     category.className = "app-card__category";
     category.textContent = app.category === "game" ? "Game" : "Tool";
 
-    visual.append(image, category);
+    const ratingBadge = document.createElement("span");
+    ratingBadge.className = "app-card__rating";
+    formatCardRating(ratingBadge, getAppRating(app.id));
+
+    visual.append(image, category, ratingBadge);
 
     const content = document.createElement("div");
     content.className = "app-card__content";

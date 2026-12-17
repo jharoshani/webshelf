@@ -105,15 +105,93 @@
           <p class="app-dialog__description" id="app-dialog-description"></p>
           <ul class="app-dialog__tags" id="app-dialog-tags" aria-label="Project tags"></ul>
           <div class="app-dialog__actions">
-            <a
+            <span class="app-dialog__rating" id="app-dialog-rating" aria-live="polite"></span>
+            <button
               class="app-dialog__open"
               id="app-dialog-open"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Open project <span aria-hidden="true">↗</span></a>
+              type="button"
+            >Open project <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </div>
+    </dialog>
+
+    <dialog
+      class="rating-overlay"
+      id="rating-overlay"
+      aria-labelledby="rating-overlay-title"
+      aria-describedby="rating-overlay-subtitle"
+    >
+      <div class="rating-overlay__backdrop-glow" aria-hidden="true"></div>
+      <header class="rating-overlay__header">
+        <button
+          class="rating-overlay__close"
+          id="rating-overlay-close"
+          type="button"
+          aria-label="Close rating and return to main page"
+          title="Back to WebShelf"
+        >×</button>
+        <span class="rating-overlay__category" id="rating-overlay-category"></span>
+      </header>
+
+      <main class="rating-overlay__main">
+        <div class="rating-overlay__card">
+          <div class="rating-overlay__app-preview">
+            <img class="rating-overlay__thumb" id="rating-overlay-thumb" alt="">
+            <div>
+              <p class="rating-overlay__eyebrow">Session Rating</p>
+              <h2 class="rating-overlay__title" id="rating-overlay-title"></h2>
+            </div>
+          </div>
+
+          <p class="rating-overlay__subtitle" id="rating-overlay-subtitle">
+            Tap a star to rate this project, or jump straight in with Continue.
+          </p>
+
+          <div class="rating-stars-wrap">
+            <div class="rating-confetti" id="rating-confetti" aria-hidden="true"></div>
+            <div
+              class="rating-stars"
+              id="rating-stars"
+              role="radiogroup"
+              aria-label="Rate out of 5 stars"
+            >
+              <button class="rating-star" type="button" role="radio" aria-checked="false" aria-label="1 out of 5 stars" data-value="1" style="--star-index: 0">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </button>
+              <button class="rating-star" type="button" role="radio" aria-checked="false" aria-label="2 out of 5 stars" data-value="2" style="--star-index: 1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </button>
+              <button class="rating-star" type="button" role="radio" aria-checked="false" aria-label="3 out of 5 stars" data-value="3" style="--star-index: 2">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </button>
+              <button class="rating-star" type="button" role="radio" aria-checked="false" aria-label="4 out of 5 stars" data-value="4" style="--star-index: 3">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </button>
+              <button class="rating-star" type="button" role="radio" aria-checked="false" aria-label="5 out of 5 stars" data-value="5" style="--star-index: 4">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rating-feedback" aria-live="polite">
+            <span class="rating-score" id="rating-score">0 / 5</span>
+            <p class="rating-reaction" id="rating-reaction">No rating yet — optional!</p>
+          </div>
+
+          <div class="rating-overlay__actions">
+            <a
+              class="rating-overlay__continue"
+              id="rating-continue"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Continue to project</span>
+              <span class="rating-overlay__continue-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </main>
     </dialog>
 
     <noscript>

@@ -1,6 +1,8 @@
 import { loadApps } from "./app-data.js";
 import { setupAppDetails } from "./app-details.js";
 import { setupAppFilters, showLoadError } from "./app-filters.js";
+import { setupRatingOverlay } from "./app-rating-view.js";
+import { syncCardRatings } from "./app-renderer.js";
 import { initCoderBackground } from "./bg-coder.js";
 
 initCoderBackground(document.querySelector("#bg-coder"));
@@ -11,6 +13,20 @@ const searchInput = document.querySelector("#app-search");
 const clearButton = document.querySelector("#clear-search");
 const statusElement = document.querySelector("#results-status");
 const filterButtons = [...document.querySelectorAll("[data-category]")];
+const openRatingOverlay = setupRatingOverlay({
+  overlay: document.querySelector("#rating-overlay"),
+  closeButton: document.querySelector("#rating-overlay-close"),
+  category: document.querySelector("#rating-overlay-category"),
+  thumb: document.querySelector("#rating-overlay-thumb"),
+  title: document.querySelector("#rating-overlay-title"),
+  starsContainer: document.querySelector("#rating-stars"),
+  confettiContainer: document.querySelector("#rating-confetti"),
+  scoreElement: document.querySelector("#rating-score"),
+  reactionElement: document.querySelector("#rating-reaction"),
+  continueLink: document.querySelector("#rating-continue"),
+  onRatingChange: () => syncCardRatings(grid),
+});
+
 const onAppSelect = setupAppDetails({
   dialog: document.querySelector("#app-dialog"),
   image: document.querySelector("#app-dialog-image"),
@@ -18,8 +34,10 @@ const onAppSelect = setupAppDetails({
   title: document.querySelector("#app-dialog-title"),
   description: document.querySelector("#app-dialog-description"),
   tagsList: document.querySelector("#app-dialog-tags"),
-  openLink: document.querySelector("#app-dialog-open"),
+  ratingBadge: document.querySelector("#app-dialog-rating"),
+  openButton: document.querySelector("#app-dialog-open"),
   closeButton: document.querySelector("#app-dialog-close"),
+  onOpenProject: openRatingOverlay,
 });
 
 try {
