@@ -8,9 +8,10 @@ export function setupAppDetails({
   description,
   tagsList,
   ratingBadge,
-  openButton,
+  rateButton,
+  openLink,
   closeButton,
-  onOpenProject,
+  onRateProject,
 }) {
   let currentApp = null;
 
@@ -27,14 +28,16 @@ export function setupAppDetails({
     }
   });
 
-  openButton.addEventListener("click", () => {
+  rateButton.addEventListener("click", () => {
     if (!currentApp) {
       return;
     }
-    const appToOpen = currentApp;
+    const appToRate = currentApp;
     dialog.close();
-    onOpenProject?.(appToOpen);
+    onRateProject?.(appToRate);
   });
+
+  openLink.addEventListener("click", () => dialog.close());
 
   return (app) => {
     currentApp = app;
@@ -61,7 +64,9 @@ export function setupAppDetails({
       rating > 0 ? `Your rating: ${rating} out of 5 stars` : "Not rated yet, 0 out of 5 stars",
     );
 
-    openButton.setAttribute("aria-label", `Open ${app.title} rating and launch page`);
+    openLink.href = app.url;
+    openLink.setAttribute("aria-label", `Open ${app.title} in a new tab`);
+    rateButton.setAttribute("aria-label", `Rate ${app.title}`);
     dialog.showModal();
   };
 }

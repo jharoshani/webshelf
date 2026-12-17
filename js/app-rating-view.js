@@ -60,7 +60,7 @@ export function setupRatingOverlay({
   confettiContainer,
   scoreElement,
   reactionElement,
-  continueLink,
+  openProjectLink,
   onRatingChange,
 }) {
   const starButtons = [...starsContainer.querySelectorAll(".rating-star")];
@@ -167,7 +167,7 @@ export function setupRatingOverlay({
     }
   });
 
-  continueLink.addEventListener("click", () => {
+  openProjectLink.addEventListener("click", () => {
     // Allow the native target="_blank" navigation to trigger, then return WebShelf to the main page
     window.setTimeout(closeOverlay, 0);
   });
@@ -179,8 +179,8 @@ export function setupRatingOverlay({
     thumb.src = app.image;
     thumb.alt = `${app.title} preview`;
     title.textContent = `Rate ${app.title}`;
-    continueLink.href = app.url;
-    continueLink.setAttribute("aria-label", `Continue to ${app.title} in a new tab`);
+    openProjectLink.href = app.url;
+    openProjectLink.setAttribute("aria-label", `Open ${app.title} in a new tab`);
     confettiContainer.replaceChildren();
 
     renderStars(getAppRating(app.id), { animate: false });

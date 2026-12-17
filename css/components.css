@@ -620,9 +620,9 @@
 }
 
 .app-dialog__actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   margin-top: 1.35rem;
 }
@@ -643,6 +643,35 @@
   color: var(--star-gold);
 }
 
+.app-dialog__rate {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 42%, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--app-accent) 12%, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms var(--transition-spring);
+}
+
+.app-dialog__rate:hover {
+  border-color: color-mix(in srgb, var(--app-accent) 70%, rgba(255, 255, 255, 0.24));
+  background: color-mix(in srgb, var(--app-accent) 24%, rgba(255, 255, 255, 0.06));
+  transform: translateY(-2px);
+}
+
 .app-dialog__open {
   display: inline-flex;
   min-height: 46px;
@@ -658,7 +687,6 @@
     rgba(34, 211, 238, 0.35)
   );
   color: #f8fafc;
-  cursor: pointer;
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
@@ -672,6 +700,12 @@
 .app-dialog__open:hover {
   box-shadow: 0 12px 32px color-mix(in srgb, var(--app-accent) 42%, transparent);
   transform: translateY(-2px);
+}
+
+.app-dialog__open:focus-visible,
+.app-dialog__rate:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
 }
 
 .rating-overlay {
@@ -945,7 +979,7 @@
   margin-top: 1.5rem;
 }
 
-.rating-overlay__continue {
+.rating-overlay__open-project {
   display: inline-flex;
   min-height: 50px;
   align-items: center;
@@ -969,16 +1003,16 @@
     transform 220ms var(--transition-spring);
 }
 
-.rating-overlay__continue:hover {
+.rating-overlay__open-project:hover {
   box-shadow: 0 16px 38px color-mix(in srgb, var(--app-accent) 45%, transparent);
   transform: translateY(-2px) scale(1.02);
 }
 
-.rating-overlay__continue-arrow {
+.rating-overlay__open-project-arrow {
   transition: transform 200ms var(--transition-spring);
 }
 
-.rating-overlay__continue:hover .rating-overlay__continue-arrow {
+.rating-overlay__open-project:hover .rating-overlay__open-project-arrow {
   transform: translate(2px, -2px);
 }
 

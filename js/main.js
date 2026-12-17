@@ -23,7 +23,7 @@ const openRatingOverlay = setupRatingOverlay({
   confettiContainer: document.querySelector("#rating-confetti"),
   scoreElement: document.querySelector("#rating-score"),
   reactionElement: document.querySelector("#rating-reaction"),
-  continueLink: document.querySelector("#rating-continue"),
+  openProjectLink: document.querySelector("#rating-open-project"),
   onRatingChange: () => syncCardRatings(grid),
 });
 
@@ -35,9 +35,10 @@ const onAppSelect = setupAppDetails({
   description: document.querySelector("#app-dialog-description"),
   tagsList: document.querySelector("#app-dialog-tags"),
   ratingBadge: document.querySelector("#app-dialog-rating"),
-  openButton: document.querySelector("#app-dialog-open"),
+  rateButton: document.querySelector("#app-dialog-rate"),
+  openLink: document.querySelector("#app-dialog-open"),
   closeButton: document.querySelector("#app-dialog-close"),
-  onOpenProject: openRatingOverlay,
+  onRateProject: openRatingOverlay,
 });
 
 try {

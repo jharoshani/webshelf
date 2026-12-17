@@ -106,11 +106,15 @@
           <ul class="app-dialog__tags" id="app-dialog-tags" aria-label="Project tags"></ul>
           <div class="app-dialog__actions">
             <span class="app-dialog__rating" id="app-dialog-rating" aria-live="polite"></span>
-            <button
+            <button class="app-dialog__rate" id="app-dialog-rate" type="button">
+              Rate this project <span aria-hidden="true">→</span>
+            </button>
+            <a
               class="app-dialog__open"
               id="app-dialog-open"
-              type="button"
-            >Open project <span aria-hidden="true">→</span></button>
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open project <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -145,7 +149,7 @@
           </div>
 
           <p class="rating-overlay__subtitle" id="rating-overlay-subtitle">
-            Tap a star to rate this project, or jump straight in with Continue.
+            Tap a star to rate this project, or open it whenever you're ready.
           </p>
 
           <div class="rating-stars-wrap">
@@ -181,13 +185,13 @@
 
           <div class="rating-overlay__actions">
             <a
-              class="rating-overlay__continue"
-              id="rating-continue"
+              class="rating-overlay__open-project"
+              id="rating-open-project"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Continue to project</span>
-              <span class="rating-overlay__continue-arrow" aria-hidden="true">↗</span>
+              <span>Open project</span>
+              <span class="rating-overlay__open-project-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

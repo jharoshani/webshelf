@@ -89,6 +89,25 @@
     padding: 1rem 1.1rem 1.2rem;
   }
 
+  .app-dialog__actions {
+    gap: 0.5rem;
+  }
+
+  .app-dialog__rating {
+    padding-inline: 0.6rem;
+  }
+
+  .app-dialog__rate {
+    padding-inline: 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .app-dialog__open {
+    gap: 0.35rem;
+    padding-inline: 0.8rem;
+    font-size: 0.78rem;
+  }
+
   .rating-overlay {
     width: calc(100vw - 2rem);
     max-height: 92dvh;
@@ -130,5 +149,37 @@
 
   .eyebrow {
     font-size: 0.61rem;
+  }
+
+  .app-dialog__actions {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .app-dialog__open {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 420px) {
+  .app-dialog__actions {
+    gap: 0.35rem;
+  }
+
+  .app-dialog__rating {
+    padding-inline: 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .app-dialog__rate {
+    gap: 0.25rem;
+    padding-inline: 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  .app-dialog__open {
+    gap: 0.25rem;
+    padding-inline: 0.55rem;
+    font-size: 0.7rem;
   }
 }
