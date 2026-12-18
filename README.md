@@ -38,8 +38,8 @@ Use a unique lowercase, hyphenated `id`; `category` must be `game` or `tool`; pr
 
 ## Current scope
 
-- `apps.json` contains four real projects: Single Clash, Tic-Tac-Toe Duo, Room20 Group Chat, and House Ledger Calculator.
-- The game filter includes Single Clash and Tic-Tac-Toe Duo; the tools filter includes Room20 Group Chat and House Ledger Calculator.
+- `apps.json` contains four real projects: Single Clash, Tic-Tac-Toe Duo, Vetro, and House Ledger Calculator.
+- The game filter includes Single Clash and Tic-Tac-Toe Duo; the tools filter includes Vetro and House Ledger Calculator.
 - Search, category filters, keyboard shortcut, responsive cards, and optional wake-up pings are implemented.
 - Selecting a card opens a details dialog with its screenshot and description. Open project launches the destination in a new tab, while Rate this project opens the optional rating card.
 - Projects can be rated from 1 to 5 stars. Ratings appear on cards and in project details and reset when the page refreshes.

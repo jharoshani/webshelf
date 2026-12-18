@@ -1,7 +1,7 @@
 # WebShelf — Product & Technical Specification
 
 ## 1. Project Overview
-**WebShelf** is a fast, responsive, zero-login web hub showcasing custom-built browser games and practical web utilities. The site includes an app-like minimalist interface, smooth animations, instant search and filtering, and one-click redirects to external projects. Its current catalogue includes Single Clash, Tic-Tac-Toe Duo, Room20 Group Chat, and House Ledger Calculator. Ratings are deferred.
+**WebShelf** is a fast, responsive, zero-login web hub showcasing custom-built browser games and practical web utilities. The site includes an app-like minimalist interface, smooth animations, instant search and filtering, and one-click redirects to external projects. Its current catalogue includes Single Clash, Tic-Tac-Toe Duo, Vetro, and House Ledger Calculator. Ratings are deferred.
 
 ### Core Constraints & Principles
 * **Website Only (No App Packaging):** Pure responsive web experience optimized for both mobile viewports (`360px+`) and desktop displays (`1440px+`). Do **not** include PWA install banners, service workers, or native app wrappers.

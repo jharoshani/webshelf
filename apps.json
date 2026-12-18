@@ -27,15 +27,15 @@
   },
   {
     "id": "room20",
-    "title": "Room20 Group Chat",
+    "title": "Vetro",
     "category": "tool",
-    "tagline": "Create a room and chat with friends in a lightweight group chat.",
-    "description": "Create a group chat room and invite friends to talk together in real time.",
-    "tags": ["Group Chat", "Real-Time", "Rooms"],
+    "tagline": "Make a little room for conversation.",
+    "description": "Create a group and invite people, or join friends with a 9-character group ID. Text-only chat supports up to 20 people.",
+    "tags": ["Group Chat", "Text-Only", "Up to 20 People"],
     "url": "https://room20-group-chat.onrender.com/",
     "image": "./assets/room20.jpg",
     "wakeUrl": "https://room20-group-chat.onrender.com/",
-    "accent": "#14b8a6",
+    "accent": "#608674",
     "icon": "globe"
   },
   {
